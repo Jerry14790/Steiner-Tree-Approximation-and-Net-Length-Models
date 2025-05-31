@@ -1,0 +1,9 @@
+---
+Language:        Cpp
+BasedOnStyle: Mozilla
+SortIncludes: Never
+AlwaysBreakAfterDefinitionReturnType: None
+AlwaysBreakAfterReturnType: None
+PenaltyReturnTypeOnItsOwnLine: 10000
+ColumnLimit:     120
+...
