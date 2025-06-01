@@ -6,8 +6,8 @@
 #include <vector>
 #include "common.h"
 
-Coordinate spanning_tree(std::vector<Terminal> const& terminals);
+int spanning_tree(std::vector<Terminal> const& terminals);
 
-Coordinate steiner_tree(std::vector<Terminal> const& terminals);
+int steiner_tree(std::vector<Terminal> const& terminals);
 
 #endif /*TREEMODELS_H */
