@@ -1,7 +1,7 @@
 #include <iostream>
 #include "bbcsmodels.h"
 
-Coordinate bounding_box(std::vector<Terminal> const& terminals){
+int bounding_box(std::vector<Terminal> const& terminals){
   if (terminals.empty()) {
     return 0;
   }
@@ -27,7 +27,7 @@ Coordinate clique_naive(std::vector<Terminal> const& terminals){
     return 0;
   }
 
-  // Need large enough data type for large instances
+  // Need large enough data type because we divide by size-1 at the end
   std::size_t total_length = 0;
 
   for (std::size_t i = 0; i < terminals.size()-1; ++i) {
@@ -43,7 +43,7 @@ Coordinate clique_naive(std::vector<Terminal> const& terminals){
   return total_length / (terminals.size() - 1);
 }
 
-Coordinate clique(std::vector<Terminal> const& terminals){
+int clique(std::vector<Terminal> const& terminals){
   if (terminals.empty()) {
     return 0;
   }
@@ -64,7 +64,7 @@ Coordinate clique(std::vector<Terminal> const& terminals){
   std::sort(x_coords.begin(), x_coords.end());
   std::sort(y_coords.begin(), y_coords.end());
 
-  // Need large enough data type for large instances
+  // Need large enough data type because we divide by size-1 at the end
   std::size_t total_length = 0;
 
   // Add each distance x(i) - x(i-1) mutliplied by i*(size-i) to the total length
@@ -78,7 +78,7 @@ Coordinate clique(std::vector<Terminal> const& terminals){
   return total_length / (terminals.size() - 1);
 }
 
-Coordinate star(std::vector<Terminal> const& terminals){
+int star(std::vector<Terminal> const& terminals){
   if (terminals.empty()) {
     return 0;
   }
@@ -111,8 +111,7 @@ Coordinate star(std::vector<Terminal> const& terminals){
     median_y = (y_coords[y_coords.size() / 2 - 1] + y_coords[y_coords.size() / 2]) / 2;
   }
 
-  // Need large enough data type for large instances
-  std::size_t total_length = 0;
+  int total_length = 0;
 
   // Calculate the distance from the median to each terminal => O(n)
   for (const auto& terminal : terminals) {

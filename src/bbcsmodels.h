@@ -6,10 +6,10 @@
 #include <vector>
 #include "common.h"
 
-Coordinate bounding_box(std::vector<Terminal> const& terminals);
+int bounding_box(std::vector<Terminal> const& terminals);
 
-Coordinate clique(std::vector<Terminal> const& terminals);
+int clique(std::vector<Terminal> const& terminals);
 
-Coordinate star(std::vector<Terminal> const& terminals);
+int star(std::vector<Terminal> const& terminals);
 
 #endif /*BBCSMODELS_H */
