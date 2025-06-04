@@ -203,17 +203,11 @@ int steiner_tree(std::vector<Terminal> const& terminals) {
       add_edge(edges, e.first, v);
       add_edge(edges, e.second, v);
       add_edge(edges, s, v);
-      // edges.push_back(Edge{e.first, v});
-      // edges.push_back(Edge{e.second, v});
-      // if (!(s.x == v.x && s.y == v.y)){
-      //   edges.push_back(Edge{s, v});
-      // }
 
       for (std::size_t i = 0; i < distances.size(); i++) {
         // Update distances
         distances[i] = std::min({distances[i], l1_dist(terminals[i], v), l1_dist(terminals[i], s)});
       }
-      // Update distances. Have new points v and s
     }
     //Remove s from S
     distances[dist_id.second] = -1;
