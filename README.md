@@ -59,6 +59,16 @@ We can find the median coordinates in $O(n \log n)$ time by sorting the points b
 
 Then we can compute the star value in $O(n)$ time by iterating over all points and summing the distances to the median.
 
+**Approximation Algorithm** : a variant of Steiner tree approximation algorithm, which has approximation ratio at most 1.5 by Theorem 2.13 in the lecture notes.
+
+Running time analysis: 
+
+Let $$n$$ be the number of terminals. The while loop runs $n-1$ times, because each time the size of $S$ is reduced by $$1$$.
+
+Within each loop, we first choose an $s\in S$ with minimum distance to the current Steiner tree $Y$. We always maintain the distances in an array, so finding the terminal $s$ with minimum distance to $Y$ takes $O(n)$ time. In the first loop we simply add a new edge and remove this terminal. In later loops we iterate over all edges of $Y$ to find an edge $e\in E(Y)$ such that $dist(s,SP(e))$ is minimum. Note that each loop increases $|E(Y)|$ by at most $2$, so $|E(Y)|\leq 2n = O(n)$. Also $dist(s,SP(e))$ can be computed in constant time because $SP(e)$ is just a rectangle. So we find an edge $e\in E(Y)$ such that $dist(s,SP(e))$ is minimum in $O(n)$ time. In this process we also find $v\in SP(e)$ which achieves this minimum distance $dist(s, SP(e))$. At last we remove and edges as described in the assignment sheet, which takes constant time. We also update the distances from each terminal out of tree to the tree, which takes $O(n)$ time.
+
+Above all, the running time is $O(n^2)$, faster than $O(n^3)$ as stated in the assignment sheet.
+ 
 Formatting
 ----------
 If you do not want to worry about formatting at all, you might want to use an automatic formatting tool, for example `clang-format`.

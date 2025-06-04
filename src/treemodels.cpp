@@ -140,7 +140,7 @@ int spanning_tree(std::vector<Terminal> const& terminals) {
 //Given a terminal s and a set of edges, this function returns the index of the edge {u,w} which minimizes dist(s, SP{u,w}), this minimum distance, and the steiner point v
 std::tuple<int, int, Point> min_dist_edge (std::vector<Edge>& edges, Terminal s) {
   int min_dist = INT_MAX;
-  int min_dist_edge_id;
+  int min_dist_edge_id = -1;
   Point v;
   for (std::size_t i = 0; i < edges.size(); i++) {
     //[x_min, x_max] \times [y_min, y_max] is SP(edges[i]).
