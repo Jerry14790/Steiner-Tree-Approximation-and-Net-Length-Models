@@ -43,7 +43,7 @@ Coordinate clique_naive(std::vector<Terminal> const& terminals){
   return total_length / (terminals.size() - 1);
 }
 
-int clique(std::vector<Terminal> const& terminals){
+float clique(std::vector<Terminal> const& terminals){
   if (terminals.empty()) {
     return 0;
   }
@@ -64,8 +64,8 @@ int clique(std::vector<Terminal> const& terminals){
   std::sort(x_coords.begin(), x_coords.end());
   std::sort(y_coords.begin(), y_coords.end());
 
-  // Need large enough data type because we divide by size-1 at the end
-  std::size_t total_length = 0;
+  // Need float data type to represent rational numbers resulted from dividing by size-1
+  float total_length = 0;
 
   // Add each distance x(i) - x(i-1) mutliplied by i*(size-i) to the total length
   // Same for y coordinates => O(n)
