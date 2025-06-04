@@ -9,4 +9,8 @@ struct Terminal
   Coordinate y;
 };
 
+using Point = Terminal;
+using Edge = std::pair<Point, Point>;
+
+
 #endif /*COMMON_H */

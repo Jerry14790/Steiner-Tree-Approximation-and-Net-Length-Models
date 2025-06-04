@@ -137,10 +137,87 @@ int spanning_tree(std::vector<Terminal> const& terminals) {
   return prims_st(terminals);
 }
 
-int steiner_tree(std::vector<Terminal> const& terminals) {
-  if (terminals.empty()) {
-    return 0;
+//Given a terminal s and a set of edges, this function returns the index of the edge {u,w} which minimizes dist(s, SP{u,w}), this minimum distance, and the steiner point v
+std::tuple<int, int, Point> min_dist_edge (std::vector<Edge>& edges, Terminal s) {
+  int min_dist = INT_MAX;
+  int min_dist_edge_id;
+  Point v;
+  for (std::size_t i = 0; i < edges.size(); i++) {
+    //[x_min, x_max] \times [y_min, y_max] is SP(edges[i]).
+    int x_min = std::min(edges[i].first.x, edges[i].second.x); 
+    int x_max = std::max(edges[i].first.x, edges[i].second.x); 
+    int y_min = std::min(edges[i].first.y, edges[i].second.y); 
+    int y_max = std::max(edges[i].first.y, edges[i].second.y);
+
+    v.x = std::max(x_min, std::min(x_max, s.x));
+    v.y = std::max(y_min, std::min(y_max, s.y));
+    int d = l1_dist(s,v);
+    if (d < min_dist){
+      min_dist = d;
+      min_dist_edge_id = i;
+    }
   }
-  return -1;
+  return std::make_tuple(min_dist_edge_id, min_dist, v);
+}
+
+//Add an edge between two points v and w
+void add_edge(std::vector<Edge>& edges, Point v, Point w){
+  if (!(v.x == w.x && v.y == w.y)){
+    edges.push_back(Edge{v, w});
+  }
+}
+
+// We need to record the edges, unlike in prims_st where we only need to record distances (and in-tree terminals).
+int steiner_tree(std::vector<Terminal> const& terminals) {
+  // This vector will represent distances from each terminal to the tree Y. Terminals in the tree have distance -1. (0 also works ?)
+  std::vector<int> distances(terminals.size());
+  distances[0] = -1;
+  for (std::size_t i = 1; i < terminals.size(); i++) {
+    distances[i] = l1_dist(terminals[0], terminals[i]);
+  }
+
+  //We record edges of Y
+  std::vector<Edge> edges;
+
+  int SMT_length = 0;
+  // The while loop in the assignment sheet executes n-1 times, where n is the number of terminals. So we can use a for loop with n-1 iterations here.
+  for (std::size_t i = 1; i < terminals.size(); i++){
+    std::pair<int, int> dist_id = min_dist_vertex(distances);
+    Terminal s = terminals[dist_id.second];
+    if (i == 1) {
+      add_edge(edges, terminals[0], s);
+      SMT_length += dist_id.first;
+      // Update distances O(n)
+      for (std::size_t i = 0; i < distances.size(); i++) {
+        // Set distance to minimum between existng distance and newly added vertex
+        distances[i] = std::min(distances[i], l1_dist(terminals[i], s));
+      }
+    } else {
+
+      auto min_edge_dist_steinerpoint = min_dist_edge(edges, terminals[dist_id.second]);
+      SMT_length += get<1>(min_edge_dist_steinerpoint);
+      Edge e = edges[get<0>(min_edge_dist_steinerpoint)];
+      Point v = get<2>(min_edge_dist_steinerpoint);
+      edges.erase(edges.begin() + get<0>(min_edge_dist_steinerpoint));
+
+      add_edge(edges, e.first, v);
+      add_edge(edges, e.second, v);
+      add_edge(edges, s, v);
+      // edges.push_back(Edge{e.first, v});
+      // edges.push_back(Edge{e.second, v});
+      // if (!(s.x == v.x && s.y == v.y)){
+      //   edges.push_back(Edge{s, v});
+      // }
+
+      for (std::size_t i = 0; i < distances.size(); i++) {
+        // Update distances
+        distances[i] = std::min({distances[i], l1_dist(terminals[i], v), l1_dist(terminals[i], s)});
+      }
+      // Update distances. Have new points v and s
+    }
+    //Remove s from S
+    distances[dist_id.second] = -1;
+  } 
+  return SMT_length;
 }
 
