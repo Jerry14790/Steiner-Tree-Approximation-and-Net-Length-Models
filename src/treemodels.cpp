@@ -1,5 +1,7 @@
 #include <iostream>
 #include "treemodels.h"
+#include <limits.h>
+#include <unordered_set>
 
 // Union-Find (Disjoint Set) class for Kruskal's algorithm
 // This class is used to keep track of connected components
@@ -38,7 +40,7 @@ bool edge_comp(edge a, edge b) {
   return a.second < b.second; // Compare edges by cost
 }
 
-int spanning_tree(std::vector<Terminal> const& terminals) {
+int kruskal_st(std::vector<Terminal> const& terminals) {
   if (terminals.empty()) {
     return 0;
   }
@@ -83,6 +85,56 @@ int spanning_tree(std::vector<Terminal> const& terminals) {
   }
 
   return total_length;
+}
+
+//Command fo l1 dist
+int l1_dist(Terminal t1, Terminal t2) {
+  return std::abs(t1.x - t2.x) + std::abs(t1.y - t2.y);
+}
+
+// Find min distance vertex for prims. Returns min distance and vertex. 
+std::pair<int, int> min_dist_vertex (std::vector<int>& distances) {
+  int min_dist = INT_MAX;
+  int min_dist_idx = -1;
+  for (std::vector<int>::size_type i = 0; i < distances.size(); i++) {
+    int d = distances[i];
+    if ((d >= 0) and  (d < min_dist)) {
+      min_dist = d;
+      min_dist_idx = i;
+    }
+  }
+  return std::make_pair(min_dist, min_dist_idx);
+}
+
+int prims_st(std::vector<Terminal> const& terminals) {
+  std::vector<int> distances(terminals.size());
+  // Initialize distances (-1 for first terminal to indicate it is in the tree, 0 for all others)
+  distances[0] = -1;
+  for (std::vector<int>::size_type i = 1; i < terminals.size(); i++) {
+    distances[i] = l1_dist(terminals[0], terminals[i]);
+  }
+
+  int MST_length = 0;
+
+  for (std::vector<int>::size_type i = 1; i < terminals.size(); i++){
+    // Pair for minimum distance vertex and corresponding index O(n)
+    std::pair<int, int> dist_id = min_dist_vertex(distances);
+    MST_length += dist_id.first;
+
+    // Mark shortest distance vertex as added
+    distances[dist_id.second] = -1;
+
+    // Update distances O(n)
+    for (std::vector<int>::size_type i = 0; i < distances.size(); i++) {
+      // Set distance to minimum between existing distance and newly added vertex
+      distances[i] = std::min(distances[i], l1_dist(terminals[i], terminals[dist_id.second]));
+    }
+  }
+  return MST_length;
+}
+
+int spanning_tree(std::vector<Terminal> const& terminals) {
+  return prims_st(terminals);
 }
 
 int steiner_tree(std::vector<Terminal> const& terminals) {
