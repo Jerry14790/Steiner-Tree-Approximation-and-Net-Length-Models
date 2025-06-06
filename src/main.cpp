@@ -8,8 +8,8 @@
 
 void print_usage(std::span<char const*> args)
 {
-  std::cout << "Calculates different netlength models on the given instance :"
-            << "Bounding box, Clique, Star, MST and a Steiner tree approximation."
+  std::cout << "Calculates different netlength models on the given instance :" << std::endl
+            << "Bounding box, Clique, Star, MST and a Steiner tree approximation." << std::endl
             << "Usage: " << args[0] << " file" << std::endl;
 }
 
