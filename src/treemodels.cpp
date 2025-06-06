@@ -40,6 +40,7 @@ bool edge_comp(edge a, edge b) {
   return a.second < b.second; // Compare edges by cost
 }
 
+// An incorrect implementation of kruskals algorithm. Not used.
 int kruskal_st(std::vector<Terminal> const& terminals) {
   if (terminals.empty()) {
     return 0;
@@ -106,6 +107,7 @@ std::pair<int, int> min_dist_vertex (std::vector<int>& distances) {
   return std::make_pair(min_dist, min_dist_idx);
 }
 
+// An implementation of prims algorithm in O(n^2). 
 int prims_st(std::vector<Terminal> const& terminals) {
   std::vector<int> distances(terminals.size());
   // Initialize distances (-1 for first terminal to indicate it is in the tree, 0 for all others)

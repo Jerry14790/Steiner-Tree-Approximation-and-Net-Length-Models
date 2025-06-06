@@ -59,6 +59,8 @@ We can find the median coordinates in $O(n \log n)$ time by sorting the points b
 
 Then we can compute the star value in $O(n)$ time by iterating over all points and summing the distances to the median.
 
+**Spaning Tree** : The minimum rectilinear spanning tree. Using Prim's algorithm (implemented with an ajacency matrix) O(n^2) time. Since we have a complete graph, instead of explicitly storing an ajacency matrix, we simply enumerate all vertices. 
+
 **Approximation Algorithm** : a variant of Steiner tree approximation algorithm, which has approximation ratio at most 1.5 by Theorem 2.13 in the lecture notes.
 
 Running time analysis: 

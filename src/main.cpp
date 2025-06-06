@@ -8,8 +8,8 @@
 
 void print_usage(std::span<char const*> args)
 {
-  std::cout << "Calculates different netlength models on the given instance :"
-            << "Bounding box, Clique, Star, MST and a Steiner tree approximation."
+  std::cout << "Calculates different netlength models on the given instance :" << std::endl
+            << "Bounding box, Clique, Star, MST and a Steiner tree approximation." << std::endl
             << "Usage: " << args[0] << " file" << std::endl;
 }
 
@@ -29,7 +29,8 @@ int main(int argc, char const* argv[])
 
     std::cout << bounding_box(terminals) << std::endl;
 
-    std::cout << clique(terminals) << std::endl;
+    // std::fixed print the netlength as "full number" instead of scientific notation
+    std::cout << std::fixed << clique(terminals) << std::endl;
 
     std::cout << star(terminals) << std::endl;
 
