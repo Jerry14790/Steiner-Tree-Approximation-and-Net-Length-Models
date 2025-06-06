@@ -185,7 +185,7 @@ int steiner_tree(std::vector<Terminal> const& terminals) {
     std::pair<int, int> dist_id = min_dist_vertex(distances);
     Terminal s = terminals[dist_id.second];
     if (i == 1) {
-      add_edge(edges, terminals[0], s);
+      edges.push_back(Edge{terminals[0], s});
       SMT_length += dist_id.first;
       // Update distances O(n)
       for (std::size_t i = 0; i < distances.size(); i++) {
@@ -193,7 +193,6 @@ int steiner_tree(std::vector<Terminal> const& terminals) {
         distances[i] = std::min(distances[i], l1_dist(terminals[i], s));
       }
     } else {
-
       auto min_edge_dist_steinerpoint = min_dist_edge(edges, terminals[dist_id.second]);
       SMT_length += get<1>(min_edge_dist_steinerpoint);
       Edge e = edges[get<0>(min_edge_dist_steinerpoint)];
