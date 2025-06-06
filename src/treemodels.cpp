@@ -199,7 +199,9 @@ int steiner_tree(std::vector<Terminal> const& terminals) {
       SMT_length += get<1>(min_edge_dist_steinerpoint);
       Edge e = edges[get<0>(min_edge_dist_steinerpoint)];
       Point v = get<2>(min_edge_dist_steinerpoint);
-      edges.erase(edges.begin() + get<0>(min_edge_dist_steinerpoint));
+      if(!(edges.size() < 2)){
+        edges.erase(edges.begin() + get<0>(min_edge_dist_steinerpoint));
+      }
 
       add_edge(edges, e.first, v);
       add_edge(edges, e.second, v);
