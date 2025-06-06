@@ -29,7 +29,8 @@ int main(int argc, char const* argv[])
 
     std::cout << bounding_box(terminals) << std::endl;
 
-    std::cout << clique(terminals) << std::endl;
+    // std::fixed print the netlength as "full number" instead of scientific notation
+    std::cout << std::fixed << clique(terminals) << std::endl;
 
     std::cout << star(terminals) << std::endl;
 

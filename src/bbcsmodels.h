@@ -8,7 +8,7 @@
 
 int bounding_box(std::vector<Terminal> const& terminals);
 
-float clique(std::vector<Terminal> const& terminals);
+double clique(std::vector<Terminal> const& terminals);
 
 int star(std::vector<Terminal> const& terminals);
 
